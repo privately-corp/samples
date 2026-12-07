@@ -1,0 +1,18 @@
+{
+  "mode": "jwt",
+
+  "privateKeyPath": "./keys/private.pem",
+  "kid": "faceassure-demo-key",
+  "iss": "https://your-public-host.example.com/.well-known/jwks.json",
+  "sub": "faceassure-samples-demo",
+  "webhookUrl": "https://webhook.site/<your-uuid>",
+
+  "sessionId": "<demo-mode session_id / api key>",
+  "sessionPassword": "<demo-mode session_password / api secret>",
+
+  "faceAssureBaseUrl": "https://d3uzgdvqm1omdf.cloudfront.net/",
+  "faceAssureVersion": "v1.10.32",
+  "age": 18,
+  "confidence": 0.9,
+  "showInstructions": true
+}
