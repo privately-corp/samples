@@ -66,7 +66,7 @@ function loadConfig(env = process.env, overrides = {}) {
     privateKeyPem = fs.readFileSync(privateKeyPath, 'utf8');
   }
 
-  let faceAssureBaseUrl = pick('FACEASSURE_BASE_URL', 'faceAssureBaseUrl', 'https://d3uzgdvqm1omdf.cloudfront.net/');
+  let faceAssureBaseUrl = pick('FACEASSURE_BASE_URL', 'faceAssureBaseUrl', 'https://prod-fa.privately.swiss/');
   // Add a trailing slash to bare origins but keep explicit files (index-v1.10.34.html).
   if (!faceAssureBaseUrl.endsWith('/') && !/\.html?$/i.test(faceAssureBaseUrl.split(/[?#]/)[0])) {
     faceAssureBaseUrl += '/';
@@ -91,7 +91,7 @@ function loadConfig(env = process.env, overrides = {}) {
     sessionToken: pick('SESSION_TOKEN', 'sessionToken', null),
     signingProfile: validateProfile(pick('SIGNING_PROFILE', 'signingProfile', 'default')),
     faceAssureBaseUrl,
-    faceAssureVersion: pick('FACEASSURE_VERSION', 'faceAssureVersion', 'v1.10.32'),
+    faceAssureVersion: pick('FACEASSURE_VERSION', 'faceAssureVersion', 'v1.10.34'),
     audience: 'https://api.privately.swiss',
     kid: pick('KID', 'kid', 'faceassure-demo-key'),
     privateKeyPath,

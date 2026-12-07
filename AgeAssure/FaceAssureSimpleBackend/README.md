@@ -62,7 +62,7 @@ Restart the server after changing either.
 | `iss` | Public URL of your public key, the one Privately fetches. Set this for real checks |
 | `webhookUrl` | Where Privately delivers the result (`rdr`). Set this for real checks |
 | `kid`, `sub` | Key id (JWT header) and subject |
-| `faceAssureBaseUrl`, `faceAssureVersion` | Page to load and the `ver` claim. The default host reads `?token=` and opens the version named by `ver` |
+| `faceAssureBaseUrl`, `faceAssureVersion` | Page to load (`https://prod-fa.privately.swiss/` by default) and the `ver` claim (default `v1.10.34`) |
 | `age`, `confidence`, `showInstructions` | Defaults for the `age`, `cfd` and `shi` claims |
 | `signingProfile` | `default`, or `staging` (see below) |
 | `sessionId`, `sessionToken` | Needed by the `staging` profile |

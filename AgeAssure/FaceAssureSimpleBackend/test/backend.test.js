@@ -43,7 +43,7 @@ test('session -> JWKS verifies token -> webhook stores the result', async () => 
     const created = await (await fetch(`${base}/sessions`, { method: 'POST' })).json();
     assert.ok(created.sessionId);
     assert.strictEqual(created.resultMode, undefined);
-    assert.ok(created.url.startsWith('https://d3uzgdvqm1omdf.cloudfront.net/?token='));
+    assert.ok(created.url.startsWith('https://prod-fa.privately.swiss/?token='));
 
     // Token verifies against the published JWKS
     const token = decodeURIComponent(created.url.split('?token=')[1]);
@@ -186,7 +186,7 @@ test('session mode: URL carries session_id/session_password and no token', async
     const created = await (await fetch(`${base}/sessions`, { method: 'POST' })).json();
     assert.strictEqual(created.mode, 'session');
     const url = new URL(created.url);
-    assert.strictEqual(url.origin + url.pathname, 'https://d3uzgdvqm1omdf.cloudfront.net/');
+    assert.strictEqual(url.origin + url.pathname, 'https://prod-fa.privately.swiss/');
     assert.strictEqual(url.searchParams.get('session_id'), 'my-id');
     assert.strictEqual(url.searchParams.get('session_password'), 'p@ss word');
     assert.ok(url.searchParams.get('transaction_id'));
@@ -219,7 +219,7 @@ test('staging profile token carries shi (show instructions), true by default and
   const config = loadConfig(NO_FILE, base);
   const signed = signRequestToken(config);
   assert.strictEqual(signed.claims.shi, true);
-  assert.ok(buildJwtUrl(config, signed.token).startsWith('https://d3uzgdvqm1omdf.cloudfront.net/?token='));
+  assert.ok(buildJwtUrl(config, signed.token).startsWith('https://prod-fa.privately.swiss/?token='));
   const versioned = loadConfig(NO_FILE, { ...base, faceAssureBaseUrl: 'https://example.com/index-v1.html' });
   assert.ok(buildJwtUrl(versioned, signed.token).startsWith('https://example.com/index-v1.html#/?token='));
   assert.strictEqual(signRequestToken(config, { shi: false }).claims.shi, false);

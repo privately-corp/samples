@@ -89,10 +89,9 @@ function signRequestToken(config, options = {}) {
 /**
  * Full page URL for a signed token.
  *
- * The host root (https://d3uzgdvqm1omdf.cloudfront.net/) is a version launcher: it reads `?token=`,
- * takes the page version from the `ver` claim and redirects to `index-<ver>.html#/?token=`.
- * A link straight to one of those versioned pages has to carry the token in the hash instead,
- * because that build does not read the query string.
+ * Production (`https://prod-fa.privately.swiss/`) reads `?token=`.
+ * A link straight to a versioned `index-*.html` page (e.g. a staging CloudFront build) has to carry
+ * the token in the hash (`#/?token=`) instead, because that build does not read the query string.
  */
 function buildJwtUrl(config, token) {
   const base = config.faceAssureBaseUrl.split('#')[0];
