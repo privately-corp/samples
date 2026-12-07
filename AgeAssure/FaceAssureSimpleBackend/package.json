@@ -1,0 +1,20 @@
+{
+  "name": "faceassure-samples-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared demo backend: signs FaceAssure JWTs, receives the rtb=callback webhook and serves results",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "gen-keys": "node scripts/gen-keys.js",
+    "test": "node test/backend.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
