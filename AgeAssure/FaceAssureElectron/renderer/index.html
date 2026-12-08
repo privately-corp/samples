@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; frame-src https:"
+    />
+    <title>FaceAssure Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>FaceAssure Demo</h1>
+
+    <section id="idle" class="panel">
+      <p>Runs the FaceAssure age check in an iframe.</p>
+      <button id="start">Start age check</button>
+    </section>
+
+    <section id="creating" class="panel hidden">
+      <p>Requesting token…</p>
+    </section>
+
+    <section id="verifying" class="hidden">
+      <!-- Recommended desktop size: 850x600 -->
+      <iframe id="frame" width="850" height="600" allow="camera; microphone"></iframe>
+      <p class="note">The result is sent to your webhook, not to this app.</p>
+      <div><button id="close" class="secondary">Close</button></div>
+    </section>
+
+    <section id="failed" class="panel hidden">
+      <h2>Something went wrong</h2>
+      <p id="error-message"></p>
+      <button id="retry">Try again</button>
+    </section>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
