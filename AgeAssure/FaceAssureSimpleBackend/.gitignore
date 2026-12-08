@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+
+# Local configuration and secrets (see config.example.json / .env.example)
+config.json
+.env
+keys/
+*.pem
