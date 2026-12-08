@@ -1,0 +1,42 @@
+name: FaceAssureDemo
+options:
+  bundleIdPrefix: swiss.privately.samples
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  FaceAssureDemo:
+    type: application
+    platform: iOS
+    sources:
+      - path: FaceAssureDemo
+    info:
+      path: FaceAssureDemo/Info.plist
+      properties:
+        CFBundleDisplayName: FaceAssure Demo
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: The camera is used to estimate your age.
+        # The default backend is the local one over plain HTTP (localhost, <mac>.local, LAN addresses).
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        # Shown on a physical device when the app first reaches the backend on your Mac.
+        NSLocalNetworkUsageDescription: Connects to the FaceAssure demo backend running on your Mac.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: swiss.privately.samples.faceassuredemo
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
